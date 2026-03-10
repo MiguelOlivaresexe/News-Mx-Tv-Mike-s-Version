@@ -1,0 +1,1634 @@
+---
+---
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+
+<div class="chatbot-wrapper">
+  <div class="chatbot-container">
+    <div class="chatbot-header">
+      <div class="header-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2fc4b7" />
+                <stop offset="100%" stop-color="#117d74" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#brandGradient)" />
+            <path d="M18 42 L30 20 L36 20 L24 42 Z" fill="#ffffff" opacity="0.95" />
+            <path d="M34 42 L46 20 L52 20 L40 42 Z" fill="#ffffff" opacity="0.72" />
+          </svg>
+          <div class="brand-copy">
+            <h2>NewsMX TV</h2>
+            <p>Tu asistente virtual</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="lang-selector">
+          <button id="lang-btn" class="control-btn" title="Idioma"><i class="fas fa-language"></i></button>
+          <div class="lang-dropdown" id="lang-dropdown">
+            <button class="lang-option" data-lang="es">Español</button>
+            <button class="lang-option" data-lang="en">English</button>
+            <button class="lang-option" data-lang="fr">Français</button>
+          </div>
+        </div>
+        <button id="sound-btn" class="control-btn" title="Sonido"><i class="fas fa-volume-up"></i></button>
+        <button id="minimize-btn" class="control-btn" title="Minimizar"><i class="fas fa-minus"></i></button>
+      </div>
+    </div>
+
+    <div class="voice-indicator" id="voice-indicator">
+      <div class="voice-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p id="voice-text">Escuchando...</p>
+    </div>
+
+    <div class="chat-body" id="chat-body">
+      <!-- Mensaje de bienvenida inicial -->
+      <div class="message bot">
+        <div class="message-content">
+          <div class="welcome-card">
+            <h3>Bienvenido a NewsMX TV</h3>
+            <p class="welcome-desc">Tu asistente con 18 años de experiencia en periodismo digital.</p>
+            <p class="welcome-hint">Haz clic en el botón "Iniciar Asistente" para comenzar.</p>
+            
+            <button class="start-btn" id="start-assistant-btn">
+              <i class="fas fa-play-circle"></i> Iniciar Asistente
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button class="quick-btn" data-action="destacadas" title="Destacadas">
+        <i class="fas fa-fire"></i> Destacadas
+      </button>
+      <button class="quick-btn" data-action="categorias" title="Categorías">
+        <i class="fas fa-th-large"></i> Categorías
+      </button>
+      <button class="quick-btn" data-action="contacto" title="Contacto">
+        <i class="fas fa-headset"></i> Contacto
+      </button>
+      <button class="quick-btn" data-action="limpiar" title="Limpiar">
+        <i class="fas fa-broom"></i> Limpiar
+      </button>
+    </div>
+
+    <div class="chat-input-area">
+      <button id="voice-btn" class="voice-btn" title="Hablar">
+        <i class="fas fa-microphone"></i>
+      </button>
+      <input 
+        id="user-input" 
+        type="text" 
+        placeholder="Escribe un mensaje o usa tu voz..." 
+        class="input-field"
+      />
+      <button id="send-btn" class="send-btn" title="Enviar">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== SISTEMA DE TRADUCCIONES =====
+  let currentLang = 'es';
+
+  const TRANSLATIONS = {
+    es: {
+      subtitle: 'Tu asistente virtual',
+      welcomeTitle: 'Bienvenido a NewsMX TV',
+      welcomeDesc: 'Tu asistente con 18 años de experiencia en periodismo digital.',
+      welcomeHint: 'Puedes escribir o hablar conmigo. Di "hola" para empezar.',
+      welcomeVoice: '¡Bienvenido a NewsMX TV! Soy tu asistente virtual. Puedes preguntarme sobre noticias por categoría, ver las destacadas o contactar con nosotros. ¿En qué puedo ayudarte?',
+      startBtn: 'Iniciar Asistente',
+      startHint: 'Haz clic en el botón "Iniciar Asistente" para comenzar.',
+      menuTitle: '¿Qué te gustaría explorar hoy?',
+      menuCategories: 'Categorías',
+      menuFeatured: 'Destacadas',
+      menuContact: 'Contacto',
+      menuClean: 'Limpiar',
+      menuVoice: 'Estas son las opciones disponibles: Categorías de noticias, Noticias destacadas, Información de contacto, o Limpiar conversación. ¿Qué prefieres?',
+      categoriesTitle: 'CATEGORÍAS DE NOTICIAS',
+      categoriesVoice: 'Tenemos estas categorías de noticias: Internacional, Reportes, Economía, Nacional, Tecnología, Política, Deportes, Cultura, Salud y Denuncia. ¿Cuál te interesa?',
+      viewNews: 'Ver noticia',
+      viewSection: 'Ver sección',
+      newsOf: 'Noticias de',
+      back: 'Volver',
+      featuredTitle: 'NOTICIAS DESTACADAS',
+      readMore: 'Leer más',
+      mainMenu: 'Menú principal',
+      viewCategories: 'Ver categorías',
+      contactTitle: 'CONTACTA A NEWSMX TV',
+      sendWhatsApp: 'Enviar WhatsApp',
+      collaborators: '+30 colaboradores trabajando para ti',
+      contactVoice: 'Para contactar a NewsMX TV, puedes escribir al WhatsApp: 521 55 7006 2316, enviar un email a direccion@newsmxtv.com.mx, o visitarnos en Ecatepec de Morelos, México.',
+      placeholder: 'Escribe un mensaje o usa tu voz...',
+      listening: 'Escuchando... habla ahora',
+      recognized: 'Reconocido',
+      noSpeech: 'No se detectó voz. Intenta de nuevo.',
+      noMic: 'No se encontró micrófono.',
+      micDenied: 'Permiso de micrófono denegado.',
+      helloResponse: 'Hola, ¿en qué puedo ayudarte hoy? Puedes preguntarme sobre noticias, categorías o contacto.',
+      thanksResponse: '¡De nada! Estoy aquí para ayudarte. ¿Necesitas algo más?',
+      byeResponse: '¡Hasta luego! Recuerda que puedes volver cuando quieras. NewsMX TV siempre contigo.',
+      defaultResponse: 'Te puedo ayudar con noticias por categoría, las noticias destacadas o información de contacto. También puedes decir "menú" para ver todas las opciones.',
+      categoryNewsVoice: 'Estas son las noticias de {cat}. Puedes hacer clic en cualquier noticia para leer más.',
+      featuredVoice: 'Estas son las noticias destacadas: {list}. Puedes hacer clic en cualquier noticia para leer más.',
+      speechLang: 'es-ES',
+      voiceNotSupported: 'Tu navegador no soporta reconocimiento de voz. Prueba con Chrome o Edge.'
+    },
+    en: {
+      subtitle: 'Your virtual assistant',
+      welcomeTitle: 'Welcome to NewsMX TV',
+      welcomeDesc: 'Your assistant with 30 years of experience in digital journalism.',
+      welcomeHint: 'You can type or talk to me. Say "hello" to start.',
+      welcomeVoice: 'Welcome to NewsMX TV! I am your virtual assistant. You can ask me about news by category, see featured stories or contact us. How can I help you?',
+      startBtn: 'Start Assistant',
+      startHint: 'Click the "Start Assistant" button to begin.',
+      menuTitle: 'What would you like to explore today?',
+      menuCategories: 'Categories',
+      menuFeatured: 'Featured',
+      menuContact: 'Contact',
+      menuClean: 'Clear',
+      menuVoice: 'These are the available options: News categories, Featured news, Contact information, or Clear conversation. What do you prefer?',
+      categoriesTitle: 'NEWS CATEGORIES',
+      categoriesVoice: 'We have these news categories: International, Reports, Economy, National, Technology, Politics, Sports, Culture, Health and Complaints. Which one interests you?',
+      viewNews: 'View article',
+      viewSection: 'View section',
+      newsOf: 'News about',
+      back: 'Back',
+      featuredTitle: 'FEATURED NEWS',
+      readMore: 'Read more',
+      mainMenu: 'Main menu',
+      viewCategories: 'View categories',
+      contactTitle: 'CONTACT NEWSMX TV',
+      sendWhatsApp: 'Send WhatsApp',
+      collaborators: '+30 collaborators working for you',
+      contactVoice: 'To contact NewsMX TV, you can write to WhatsApp: 521 55 7006 2316, send an email to direccion@newsmxtv.com.mx, or visit us in Ecatepec de Morelos, Mexico.',
+      placeholder: 'Type a message or use your voice...',
+      listening: 'Listening... speak now',
+      recognized: 'Recognized',
+      noSpeech: 'No speech detected. Try again.',
+      noMic: 'No microphone found.',
+      micDenied: 'Microphone permission denied.',
+      helloResponse: 'Hello, how can I help you today? You can ask me about news, categories or contact info.',
+      thanksResponse: "You're welcome! I'm here to help. Need anything else?",
+      byeResponse: 'Goodbye! Remember you can come back anytime. NewsMX TV always with you.',
+      defaultResponse: 'I can help you with news by category, featured news or contact information. You can also say "menu" to see all options.',
+      categoryNewsVoice: 'These are the news about {cat}. You can click any article to read more.',
+      featuredVoice: 'These are the featured news: {list}. You can click any article to read more.',
+      speechLang: 'en-US',
+      voiceNotSupported: 'Your browser does not support voice recognition. Try Chrome or Edge.'
+    },
+    fr: {
+      subtitle: 'Votre assistant virtuel',
+      welcomeTitle: 'Bienvenue sur NewsMX TV',
+      welcomeDesc: 'Votre assistant avec 30 ans d\'expérience en journalisme numérique.',
+      welcomeHint: 'Vous pouvez écrire ou me parler. Dites "bonjour" pour commencer.',
+      welcomeVoice: 'Bienvenue sur NewsMX TV ! Je suis votre assistant virtuel. Vous pouvez me poser des questions sur les actualités par catégorie, voir les mises en avant ou nous contacter. Comment puis-je vous aider ?',
+      startBtn: 'Démarrer l\'assistant',
+      startHint: 'Cliquez sur le bouton "Démarrer l\'assistant" pour commencer.',
+      menuTitle: 'Que souhaitez-vous explorer aujourd\'hui ?',
+      menuCategories: 'Catégories',
+      menuFeatured: 'À la une',
+      menuContact: 'Contact',
+      menuClean: 'Effacer',
+      menuVoice: 'Voici les options disponibles : Catégories d\'actualités, Actualités à la une, Informations de contact ou Effacer la conversation. Que préférez-vous ?',
+      categoriesTitle: 'CATÉGORIES D\'ACTUALITÉS',
+      categoriesVoice: 'Nous avons ces catégories d\'actualités : International, Rapports, Économie, National, Technologie, Politique, Sports, Culture, Santé et Signalements. Laquelle vous intéresse ?',
+      viewNews: 'Voir l\'article',
+      viewSection: 'Voir la section',
+      newsOf: 'Actualités de',
+      back: 'Retour',
+      featuredTitle: 'ACTUALITÉS À LA UNE',
+      readMore: 'Lire la suite',
+      mainMenu: 'Menu principal',
+      viewCategories: 'Voir les catégories',
+      contactTitle: 'CONTACTEZ NEWSMX TV',
+      sendWhatsApp: 'Envoyer WhatsApp',
+      collaborators: '+30 collaborateurs à votre service',
+      contactVoice: 'Pour contacter NewsMX TV, vous pouvez écrire sur WhatsApp : 521 55 7006 2316, envoyer un email à direccion@newsmxtv.com.mx, ou nous rendre visite à Ecatepec de Morelos, Mexique.',
+      placeholder: 'Écrivez un message ou utilisez votre voix...',
+      listening: 'Écoute en cours... parlez maintenant',
+      recognized: 'Reconnu',
+      noSpeech: 'Aucune voix détectée. Réessayez.',
+      noMic: 'Aucun microphone trouvé.',
+      micDenied: 'Permission du microphone refusée.',
+      helloResponse: 'Bonjour, comment puis-je vous aider aujourd\'hui ? Vous pouvez me poser des questions sur les actualités, catégories ou le contact.',
+      thanksResponse: 'De rien ! Je suis là pour vous aider. Besoin d\'autre chose ?',
+      byeResponse: 'Au revoir ! N\'oubliez pas que vous pouvez revenir quand vous voulez. NewsMX TV toujours avec vous.',
+      defaultResponse: 'Je peux vous aider avec les actualités par catégorie, les actualités à la une ou les informations de contact. Vous pouvez aussi dire "menu" pour voir toutes les options.',
+      categoryNewsVoice: 'Voici les actualités de {cat}. Vous pouvez cliquer sur n\'importe quel article pour en savoir plus.',
+      featuredVoice: 'Voici les actualités à la une : {list}. Vous pouvez cliquer sur n\'importe quel article pour en savoir plus.',
+      speechLang: 'fr-FR',
+      voiceNotSupported: 'Votre navigateur ne prend pas en charge la reconnaissance vocale. Essayez Chrome ou Edge.'
+    }
+  };
+
+  function t(key) {
+    return TRANSLATIONS[currentLang][key] || TRANSLATIONS['es'][key] || key;
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    // Actualizar placeholder del input
+    document.getElementById('user-input').placeholder = t('placeholder');
+    // Actualizar subtítulo
+    document.querySelector('.header-left p').textContent = t('subtitle');
+    // Actualizar botones rápidos
+    const quickBtns = document.querySelectorAll('.quick-btn');
+    const quickLabels = { 'destacadas': 'menuFeatured', 'categorias': 'menuCategories', 'contacto': 'menuContact', 'limpiar': 'menuClean' };
+    quickBtns.forEach(btn => {
+      const action = btn.dataset.action;
+      const icon = btn.querySelector('i');
+      if (action && quickLabels[action]) {
+        btn.innerHTML = '';
+        btn.appendChild(icon);
+        btn.appendChild(document.createTextNode(' ' + t(quickLabels[action])));
+      }
+    });
+    // Actualizar voz del reconocimiento
+    updateSpeechLang();
+    // Cerrar dropdown
+    document.getElementById('lang-dropdown').classList.remove('show');
+    // Refrescar chat si está activo
+    if (assistantStarted) {
+      clearChat();
+    }
+  }
+
+  function updateSpeechLang() {
+    if (synthesis) {
+      const voices = synthesis.getVoices();
+      const langPrefix = currentLang === 'es' ? 'es' : currentLang === 'en' ? 'en' : 'fr';
+      currentVoice = voices.find(voice => voice.lang.startsWith(langPrefix)) || voices[0];
+    }
+  }
+
+  // Categorías de noticias
+  const CATEGORIAS = [
+    { nombre: 'INTERNACIONAL', icon: 'fas fa-globe-americas', url: 'https://newsmxtv.com.mx/internacional' },
+    { nombre: 'REPORTES', icon: 'fas fa-clipboard-list', url: 'https://newsmxtv.com.mx/reportajes' },
+    { nombre: 'ECONOMÍA', icon: 'fas fa-chart-line', url: 'https://newsmxtv.com.mx/economia' },
+    { nombre: 'NACIONAL', icon: 'fas fa-flag', url: 'https://newsmxtv.com.mx/nacional' },
+    { nombre: 'TECNOLOGÍA', icon: 'fas fa-laptop-code', url: 'https://newsmxtv.com.mx/tecnologia' },
+    { nombre: 'POLÍTICA', icon: 'fas fa-landmark', url: 'https://newsmxtv.com.mx/politica' },
+    { nombre: 'DEPORTES', icon: 'fas fa-futbol', url: 'https://newsmxtv.com.mx/deportes' },
+    { nombre: 'CULTURA', icon: 'fas fa-theater-masks', url: 'https://newsmxtv.com.mx/cultura' },
+    { nombre: 'SALUD', icon: 'fas fa-heartbeat', url: 'https://newsmxtv.com.mx/salud' },
+    { nombre: 'DENUNCIA', icon: 'fas fa-exclamation-triangle', url: 'https://newsmxtv.com.mx/denuncia' }
+  ];
+
+  const NOTICIAS_DESTACADAS = [
+    { titulo: 'México fortalece relaciones comerciales', categoria: 'INTERNACIONAL', url: 'https://newsmxtv.com.mx/internacional' },
+    { titulo: 'Reporte especial: Innovación tecnológica', categoria: 'TECNOLOGÍA', url: 'https://newsmxtv.com.mx/tecnologia' },
+    { titulo: 'Análisis económico: Perspectivas trimestre', categoria: 'ECONOMÍA', url: 'https://newsmxtv.com.mx/economia' }
+  ];
+
+  let currentMenu = 'main';
+  let soundEnabled = true;
+  let isListening = false;
+  let recognition = null;
+  let synthesis = null;
+  let currentVoice = null;
+  let finalTranscript = '';
+  let firstTimeSpeaking = true;
+  let assistantStarted = false;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    initChat();
+    initSpeech();
+  });
+
+  function initChat() {
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const startAssistantBtn = document.getElementById('start-assistant-btn');
+
+    startAssistantBtn.addEventListener('click', startAssistant);
+
+    sendBtn.addEventListener('click', handleSendMessage);
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        if (isListening) {
+          stopVoiceRecognition();
+        }
+        handleSendMessage();
+      }
+    });
+
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const action = this.dataset.action;
+        handleQuickAction(action);
+      });
+    });
+
+    document.getElementById('sound-btn').addEventListener('click', toggleSound);
+    document.getElementById('voice-btn').addEventListener('click', toggleVoice);
+    document.getElementById('minimize-btn').addEventListener('click', minimizeChat);
+
+    // Language selector
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      document.getElementById('lang-dropdown').classList.toggle('show');
+    });
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', function() {
+        setLanguage(this.dataset.lang);
+      });
+    });
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-selector')) {
+        document.getElementById('lang-dropdown').classList.remove('show');
+      }
+    });
+  }
+
+  function initSpeech() {
+    if ('speechSynthesis' in window) {
+      synthesis = window.speechSynthesis;
+      setTimeout(() => {
+        const voices = synthesis.getVoices();
+        currentVoice = voices.find(voice => 
+          voice.lang.includes('es') || 
+          voice.name.includes('Spanish') ||
+          voice.name.includes('español')
+        ) || voices[0];
+      }, 1000);
+    }
+  }
+
+  function speakText(text, callback) {
+    if (!soundEnabled || !synthesis) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = t('speechLang');
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
+
+    if (currentVoice) {
+      utterance.voice = currentVoice;
+    }
+
+    utterance.onend = function() {
+      if (callback) callback();
+    };
+
+    utterance.onerror = function() {
+      console.log('Error en síntesis de voz');
+    };
+
+    synthesis.speak(utterance);
+  }
+
+  function startAssistant() {
+    if (assistantStarted) return;
+
+    assistantStarted = true;
+    document.getElementById('start-assistant-btn').style.display = 'none';
+    showWelcome();
+  }
+
+  function showWelcome() {
+    const chatBody = document.getElementById('chat-body');
+    chatBody.innerHTML = '';
+
+    const welcomeHTML = `
+      <div class="welcome-card">
+        <h3>${t('welcomeTitle')}</h3>
+        <p class="welcome-desc">${t('welcomeDesc')}</p>
+        <p class="welcome-hint">${t('welcomeHint')}</p>
+      </div>
+    `;
+
+    const messageId = 'welcome-' + Date.now();
+    addMessage(welcomeHTML, 'bot', messageId);
+
+    if (firstTimeSpeaking) {
+      setTimeout(() => {
+        speakText(t('welcomeVoice'));
+        firstTimeSpeaking = false;
+      }, 1000);
+    }
+
+    setTimeout(() => {
+      showMainMenu();
+    }, 500);
+  }
+
+  function addMessage(content, sender, messageId = null) {
+    const chatBody = document.getElementById('chat-body');
+    const messageDiv = document.createElement('div');
+
+    messageDiv.className = `message ${sender}`;
+
+    if (sender === 'bot') {
+      if (!messageId) {
+        messageId = 'msg-' + Date.now();
+      }
+
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = content;
+      const textToSpeak = extractTextFromHTML(tempDiv);
+
+      messageDiv.innerHTML = `
+        <div class="message-content">
+          ${content}
+          <button class="replay-btn" onclick="replayMessage('${messageId}')" title="Volver a escuchar">
+            <i class="fas fa-redo"></i>
+          </button>
+          <div id="${messageId}" style="display: none;">${textToSpeak}</div>
+        </div>
+      `;
+
+      messageDiv.dataset.speakText = textToSpeak;
+    } else {
+      messageDiv.innerHTML = `<div class="message-content">${content}</div>`;
+    }
+
+    chatBody.appendChild(messageDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function extractTextFromHTML(element) {
+    const clone = element.cloneNode(true);
+    const buttons = clone.querySelectorAll('button');
+    buttons.forEach(btn => btn.remove());
+
+    return clone.textContent || clone.innerText || '';
+  }
+
+  function replayMessage(messageId) {
+    const textElement = document.getElementById(messageId);
+    if (textElement && soundEnabled) {
+      speakText(textElement.textContent);
+    }
+  }
+
+  function showMainMenu() {
+    currentMenu = 'main';
+
+    const menuHTML = `
+      <p><strong>${t('menuTitle')}</strong></p>
+      <div class="menu-grid">
+        <button onclick="handleMenuOption('categorias')" class="menu-option">
+          <i class="fas fa-th-large"></i>
+          <span>${t('menuCategories')}</span>
+        </button>
+        <button onclick="handleMenuOption('destacadas')" class="menu-option">
+          <i class="fas fa-fire"></i>
+          <span>${t('menuFeatured')}</span>
+        </button>
+        <button onclick="handleMenuOption('contacto')" class="menu-option">
+          <i class="fas fa-headset"></i>
+          <span>${t('menuContact')}</span>
+        </button>
+        <button onclick="handleMenuOption('limpiar')" class="menu-option">
+          <i class="fas fa-broom"></i>
+          <span>${t('menuClean')}</span>
+        </button>
+      </div>
+    `;
+
+    const messageId = 'menu-' + Date.now();
+    addMessage(menuHTML, 'bot', messageId);
+
+    if (assistantStarted) {
+      setTimeout(() => {
+        speakText(t('menuVoice'));
+      }, 500);
+    }
+  }
+
+  function handleMenuOption(option) {
+    if (!assistantStarted) {
+      startAssistant();
+      return;
+    }
+
+    switch(option) {
+      case 'categorias': showCategories(); break;
+      case 'destacadas': showFeaturedNews(); break;
+      case 'contacto': showContact(); break;
+      case 'limpiar': clearChat(); break;
+    }
+  }
+
+  function showCategories() {
+    if (!assistantStarted) {
+      startAssistant();
+      return;
+    }
+
+    currentMenu = 'categorias';
+
+    let html = `<p><strong>${t('categoriesTitle')}</strong></p>`;
+    html += '<div class="categories-grid">';
+
+    CATEGORIAS.forEach(cat => {
+      html += `
+        <button class="category-btn" onclick="showCategoryNews('${cat.nombre}')">
+          <i class="${cat.icon}"></i>
+          <span>${cat.nombre}</span>
+        </button>
+      `;
+    });
+
+    html += '</div>';
+
+    const messageId = 'categories-' + Date.now();
+    addMessage(html, 'bot', messageId);
+
+    if (assistantStarted) {
+      setTimeout(() => {
+        speakText(t('categoriesVoice'));
+      }, 500);
+    }
+  }
+
+  function showCategoryNews(categoryName) {
+    if (!assistantStarted) {
+      startAssistant();
+      return;
+    }
+
+    const cat = CATEGORIAS.find(c => c.nombre === categoryName);
+
+    let html = `<p><strong><i class="${cat.icon}"></i> ${cat.nombre}</strong></p>`;
+    const news = NOTICIAS_DESTACADAS.filter(n => n.categoria === categoryName);
+
+    if (news.length > 0) {
+      news.forEach(n => {
+        html += `
+          <div class="news-card" onclick="window.open('${n.url}', '_blank')">
+            <div class="news-category">${n.categoria}</div>
+            <div class="news-title">${n.titulo}</div>
+            <button class="inline-action-btn">
+              ${t('viewNews')}
+            </button>
+          </div>
+        `;
+      });
+    } else {
+      html += `
+        <div class="news-card" onclick="window.open('${cat.url}', '_blank')">
+          <div class="news-category">${cat.nombre}</div>
+          <div class="news-title">${t('newsOf')} ${cat.nombre.toLowerCase()}</div>
+          <button class="inline-action-btn">
+            ${t('viewSection')}
+          </button>
+        </div>
+      `;
+    }
+
+    html += `<div class="menu-actions">
+      <button onclick="showCategories()" class="secondary-action-btn">
+        <i class="fas fa-arrow-left"></i> ${t('back')}
+      </button>
+    </div>`;
+
+    const messageId = 'category-news-' + Date.now();
+    addMessage(html, 'bot', messageId);
+
+    if (assistantStarted) {
+      setTimeout(() => {
+        speakText(t('categoryNewsVoice').replace('{cat}', categoryName.toLowerCase()));
+      }, 500);
+    }
+  }
+
+  function showFeaturedNews() {
+    if (!assistantStarted) {
+      startAssistant();
+      return;
+    }
+
+    currentMenu = 'destacadas';
+
+    let html = `<p><strong>${t('featuredTitle')}</strong></p>`;
+
+    NOTICIAS_DESTACADAS.forEach((n, i) => {
+      html += `
+        <div class="news-card" onclick="window.open('${n.url}', '_blank')">
+          <div class="news-category">${n.categoria}</div>
+          <div class="news-title">${i + 1}. ${n.titulo}</div>
+          <button class="inline-action-btn secondary">
+            ${t('readMore')}
+          </button>
+        </div>
+      `;
+    });
+
+    html += `<div class="menu-actions center">
+      <button onclick="showMainMenu()" class="secondary-action-btn">
+        ${t('mainMenu')}
+      </button>
+      <button onclick="showCategories()" class="inline-action-btn">
+        ${t('viewCategories')}
+      </button>
+    </div>`;
+
+    const messageId = 'featured-' + Date.now();
+    addMessage(html, 'bot', messageId);
+
+    if (assistantStarted) {
+      setTimeout(() => {
+        speakText(t('featuredVoice').replace('{list}', NOTICIAS_DESTACADAS.map((n, i) => `${i + 1}. ${n.titulo}`).join(', ')));
+      }, 500);
+    }
+  }
+
+  function showContact() {
+    if (!assistantStarted) {
+      startAssistant();
+      return;
+    }
+
+    currentMenu = 'contacto';
+
+    const html = `
+      <p><strong>${t('contactTitle')}</strong></p>
+      <div class="contact-card">
+        <p><i class="fab fa-whatsapp text-accent"></i> <strong>WhatsApp:</strong> 5215570062316</p>
+        <p><i class="fas fa-envelope text-secondary"></i> <strong>Email:</strong> direccion@newsmxtv.com.mx</p>
+        <p><i class="fas fa-map-marker-alt text-primary"></i> <strong>Dirección:</strong> Ecatepec de Morelos, México</p>
+
+        <div class="contact-cta-wrap">
+          <a href="https://wa.me/5215570062316" target="_blank" class="contact-cta">
+            <i class="fab fa-whatsapp"></i> ${t('sendWhatsApp')}
+          </a>
+        </div>
+
+        <p class="contact-footnote">
+          <i class="fas fa-users"></i> ${t('collaborators')}
+        </p>
+      </div>
+    `;
+
+    const messageId = 'contact-' + Date.now();
+    addMessage(html, 'bot', messageId);
+
+    if (assistantStarted) {
+      setTimeout(() => {
+        speakText(t('contactVoice'));
+      }, 500);
+    }
+  }
+
+  function handleSendMessage() {
+    const input = document.getElementById('user-input');
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    if (!assistantStarted) {
+      startAssistant();
+      setTimeout(() => {
+        addMessage(message, 'user');
+        processMessage(message);
+      }, 300);
+    } else {
+      addMessage(message, 'user');
+      processMessage(message);
+    }
+
+    input.value = '';
+    input.focus();
+
+    if (isListening) {
+      stopVoiceRecognition();
+    }
+  }
+
+  function processMessage(message) {
+    const lower = message.toLowerCase();
+
+    setTimeout(() => {
+      if (lower.includes('hola') || lower.includes('buenas') || lower.includes('hello') || lower.includes('bonjour') || lower.includes('salut')) {
+        const response = t('helloResponse');
+        const messageId = 'hola-' + Date.now();
+        addMessage(response, 'bot', messageId);
+
+        if (assistantStarted) {
+          setTimeout(() => {
+            speakText(response);
+          }, 500);
+        }
+
+        setTimeout(showMainMenu, 1000);
+      }
+      else if (lower.includes('categoría') || lower.includes('sección') || lower.includes('categorias') || lower.includes('categories') || lower.includes('catégories')) {
+        showCategories();
+      }
+      else if (lower.includes('destacada') || lower.includes('importante') || lower.includes('principal') || lower.includes('featured') || lower.includes('une')) {
+        showFeaturedNews();
+      }
+      else if (lower.includes('contacto') || lower.includes('whatsapp') || lower.includes('email') || lower.includes('correo') || lower.includes('contact')) {
+        showContact();
+      }
+      else if (lower.includes('limpiar') || lower.includes('borrar') || lower.includes('nuevo') || lower.includes('clear') || lower.includes('effacer')) {
+        clearChat();
+      }
+      else if (lower.includes('menú') || lower.includes('inicio') || lower.includes('opciones') || lower.includes('menu') || lower.includes('options')) {
+        showMainMenu();
+      }
+      else if (lower.includes('gracias') || lower.includes('thanks') || lower.includes('merci')) {
+        const response = t('thanksResponse');
+        const messageId = 'gracias-' + Date.now();
+        addMessage(response, 'bot', messageId);
+
+        if (assistantStarted) {
+          setTimeout(() => {
+            speakText(response);
+          }, 500);
+        }
+      }
+      else if (lower.includes('adiós') || lower.includes('chao') || lower.includes('bye') || lower.includes('goodbye') || lower.includes('au revoir')) {
+        const response = t('byeResponse');
+        const messageId = 'adios-' + Date.now();
+        addMessage(response, 'bot', messageId);
+
+        if (assistantStarted) {
+          setTimeout(() => {
+            speakText(response);
+          }, 500);
+        }
+      }
+      else {
+        const cat = CATEGORIAS.find(c => lower.includes(c.nombre.toLowerCase().replace('í', 'i')));
+
+        if (cat) {
+          showCategoryNews(cat.nombre);
+        } else {
+          const response = t('defaultResponse');
+          const messageId = 'default-' + Date.now();
+          addMessage(response, 'bot', messageId);
+
+          if (assistantStarted) {
+            setTimeout(() => {
+              speakText(response);
+            }, 500);
+          }
+
+          setTimeout(showMainMenu, 1000);
+        }
+      }
+    }, 500);
+  }
+
+  function handleQuickAction(action) {
+    if (!assistantStarted) {
+      startAssistant();
+      setTimeout(() => {
+        switch(action) {
+          case 'destacadas': showFeaturedNews(); break;
+          case 'categorias': showCategories(); break;
+          case 'contacto': showContact(); break;
+          case 'limpiar': clearChat(); break;
+        }
+      }, 300);
+    } else {
+      switch(action) {
+        case 'destacadas': showFeaturedNews(); break;
+        case 'categorias': showCategories(); break;
+        case 'contacto': showContact(); break;
+        case 'limpiar': clearChat(); break;
+      }
+    }
+  }
+
+  function clearChat() {
+    if (!assistantStarted) {
+      document.getElementById('chat-body').innerHTML = '';
+      const startBtn = document.createElement('div');
+      startBtn.innerHTML = `
+        <div class="message bot">
+          <div class="message-content">
+            <div class="welcome-card">
+              <h3>${t('welcomeTitle')}</h3>
+              <p class="welcome-desc">${t('welcomeDesc')}</p>
+              <p class="welcome-hint">${t('startHint')}</p>
+              
+              <button class="start-btn" id="start-assistant-btn">
+                <i class="fas fa-play-circle"></i> ${t('startBtn')}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('chat-body').appendChild(startBtn);
+      document.getElementById('start-assistant-btn').addEventListener('click', startAssistant);
+    } else {
+      document.getElementById('chat-body').innerHTML = '';
+      currentMenu = 'main';
+      firstTimeSpeaking = true;
+      showWelcome();
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('sound-btn');
+    btn.innerHTML = soundEnabled ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
+
+    if (!soundEnabled && synthesis) {
+      synthesis.cancel();
+    }
+  }
+
+  function minimizeChat() {
+    const container = document.querySelector('.chatbot-wrapper');
+    container.classList.toggle('minimized');
+  }
+
+  function toggleVoice() {
+    if (!assistantStarted) {
+      startAssistant();
+      setTimeout(() => {
+        if (!isListening) {
+          startVoiceRecognition();
+        } else {
+          stopVoiceRecognition();
+        }
+      }, 300);
+    } else {
+      if (!isListening) {
+        startVoiceRecognition();
+      } else {
+        stopVoiceRecognition();
+      }
+    }
+  }
+
+  function startVoiceRecognition() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      alert(t('voiceNotSupported'));
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+
+    recognition.lang = t('speechLang');
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    isListening = true;
+    finalTranscript = '';
+
+    const voiceBtn = document.getElementById('voice-btn');
+    const voiceIndicator = document.getElementById('voice-indicator');
+    const voiceText = document.getElementById('voice-text');
+
+    voiceBtn.classList.add('listening');
+    voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+    voiceIndicator.style.display = 'flex';
+    voiceText.textContent = t('listening');
+
+    recognition.onstart = function() {
+      voiceText.textContent = t('listening');
+    };
+
+    recognition.onresult = function(event) {
+      const transcript = event.results[0][0].transcript;
+      finalTranscript = transcript.trim();
+
+      const userInput = document.getElementById('user-input');
+      userInput.value = finalTranscript;
+
+      voiceText.textContent = `${t('recognized')}: "${finalTranscript}"`;
+
+      setTimeout(() => {
+        if (finalTranscript.length > 0) {
+          handleSendMessage();
+        }
+        stopVoiceRecognition();
+      }, 1500);
+    };
+
+    recognition.onerror = function(event) {
+      console.error('Error en reconocimiento:', event.error);
+      if (event.error === 'no-speech') {
+        voiceText.textContent = t('noSpeech');
+      } else if (event.error === 'audio-capture') {
+        voiceText.textContent = t('noMic');
+      } else if (event.error === 'not-allowed') {
+        voiceText.textContent = t('micDenied');
+      }
+
+      setTimeout(stopVoiceRecognition, 2000);
+    };
+
+    recognition.onend = function() {
+      if (isListening) {
+        setTimeout(() => {
+          recognition.start();
+        }, 100);
+      }
+    };
+
+    recognition.start();
+  }
+
+  function stopVoiceRecognition() {
+    if (recognition) {
+      recognition.stop();
+    }
+
+    isListening = false;
+    finalTranscript = '';
+
+    const voiceBtn = document.getElementById('voice-btn');
+    const voiceIndicator = document.getElementById('voice-indicator');
+
+    voiceBtn.classList.remove('listening');
+    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+    voiceIndicator.style.display = 'none';
+  }
+
+  // Funciones globales
+  window.showCategories = showCategories;
+  window.showFeaturedNews = showFeaturedNews;
+  window.showContact = showContact;
+  window.showCategoryNews = showCategoryNews;
+  window.showMainMenu = showMainMenu;
+  window.handleMenuOption = handleMenuOption;
+  window.clearChat = clearChat;
+  window.toggleVoice = toggleVoice;
+  window.replayMessage = replayMessage;
+  window.speakText = speakText;
+  window.startAssistant = startAssistant;
+  window.setLanguage = setLanguage;
+</script>
+
+<style>
+  :root {
+    --primary: #1aa79b;
+    --primary-light: #2fc4b7;
+    --primary-dark: #117d74;
+    --secondary: #0a8f85;
+    --accent: #25d366;
+    --light: #e9fbf8;
+    --surface: #ffffff;
+    --dark: #1f1f1f;
+    --bg-soft: #eefaf8;
+    --stroke: #d3ebe8;
+  }
+
+  .chatbot-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: "Nunito Sans", "Segoe UI", sans-serif;
+  }
+
+  .chatbot-wrapper.minimized .chatbot-container {
+    max-height: 60px;
+    overflow: hidden;
+  }
+
+  .chatbot-wrapper.minimized .chat-body,
+  .chatbot-wrapper.minimized .quick-actions,
+  .chatbot-wrapper.minimized .chat-input-area {
+    display: none;
+  }
+
+  .chatbot-container {
+    width: 450px;
+    max-height: 700px;
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--stroke);
+    box-shadow: 0 18px 42px rgba(46, 16, 8, 0.22);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .chatbot-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 45%, var(--primary-light) 100%);
+    color: white;
+    padding: 18px 20px;
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .chatbot-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.28), transparent 42%);
+    pointer-events: none;
+  }
+
+  .header-left h2 {
+    margin: 0;
+    font-family: "Sora", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+
+  .header-left p {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .control-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    font-size: 14px;
+  }
+
+  .control-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .lang-selector {
+    position: relative;
+  }
+
+  .lang-dropdown {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    overflow: hidden;
+    z-index: 100;
+    min-width: 140px;
+  }
+
+  .lang-dropdown.show {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lang-option {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    transition: background 0.2s;
+  }
+
+  .lang-option:hover {
+    background: var(--light);
+    color: var(--primary);
+  }
+
+  .voice-indicator {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #e6f5f1;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .voice-animation {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+  }
+
+  .voice-animation span {
+    width: 4px;
+    height: 20px;
+    background: var(--primary);
+    border-radius: 2px;
+    animation: pulse 0.6s ease-in-out infinite;
+  }
+
+  .voice-animation span:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .voice-animation span:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { height: 8px; }
+    50% { height: 20px; }
+  }
+
+  #voice-text {
+    margin: 0;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(26, 167, 155, 0.12), transparent 36%),
+      radial-gradient(circle at 88% 88%, rgba(10, 143, 133, 0.1), transparent 34%),
+      var(--bg-soft);
+  }
+
+  .chat-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .chat-body::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
+
+  .message {
+    display: flex;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .message.user {
+    justify-content: flex-end;
+  }
+
+  .message-content {
+    max-width: 85%;
+    position: relative;
+  }
+
+  .message.bot .message-content {
+    background: var(--surface);
+    padding: 12px;
+    border-radius: 14px 14px 14px 6px;
+    border: 1px solid #efe4d7;
+    box-shadow: 0 4px 14px rgba(34, 23, 16, 0.06);
+  }
+
+  .message.user .message-content {
+    background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+    color: white;
+    padding: 12px 16px;
+    border-radius: 14px 14px 6px 14px;
+  }
+
+  .welcome-card {
+    background: linear-gradient(180deg, #fffdfb 0%, #fff6ef 100%);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px #f5e6d7;
+    border-left: 4px solid var(--primary);
+  }
+
+  .welcome-card h3 {
+    margin: 0 0 10px;
+    color: var(--primary-dark);
+    font-family: "Sora", sans-serif;
+  }
+
+  .welcome-desc {
+    color: #4b443d;
+    margin: 0 0 14px;
+  }
+
+  .welcome-hint {
+    margin: 0;
+    font-size: 14px;
+    color: #6e655d;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+  }
+
+  .menu-option {
+    background: #fffaf4;
+    border: 1px solid #e8ddcf;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    color: #533f35;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .menu-option:hover {
+    transform: translateY(-2px);
+    border-color: #d6c4b1;
+    box-shadow: 0 8px 16px rgba(75, 39, 15, 0.08);
+  }
+
+  .menu-option i {
+    font-size: 15px;
+    color: var(--primary);
+  }
+
+  .menu-option span {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .replay-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    margin-top: 8px;
+    font-size: 12px;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+
+  .replay-btn:hover {
+    color: var(--primary-light);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .category-btn {
+    background: white;
+    border: 2px solid #e0e0e0;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .category-btn:hover {
+    border-color: var(--primary);
+    background: var(--light);
+    color: var(--primary);
+  }
+
+  .category-btn i {
+    font-size: 18px;
+    color: var(--primary);
+  }
+
+  .news-card {
+    background: #fffdf9;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 8px 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid var(--secondary);
+    border: 1px solid #eee2d5;
+  }
+
+  .news-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  .news-category {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 4px;
+  }
+
+  .news-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.3;
+  }
+
+  .inline-action-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .inline-action-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  .inline-action-btn.secondary {
+    background: var(--secondary);
+  }
+
+  .menu-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .menu-actions.center {
+    justify-content: center;
+  }
+
+  .secondary-action-btn {
+    background: #f4ece2;
+    border: 1px solid #e3d6c7;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #5e4d41;
+    font-weight: 700;
+  }
+
+  .secondary-action-btn:hover {
+    background: #efe4d7;
+  }
+
+  .contact-card {
+    background: #fffdf8;
+    border-radius: 14px;
+    padding: 20px;
+    border-left: 4px solid #25d366;
+    border: 1px solid #ede1d2;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .contact-cta-wrap {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .contact-cta {
+    display: inline-block;
+    background: #25d366;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .contact-footnote {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+  }
+
+  .text-primary {
+    color: var(--primary);
+  }
+
+  .text-secondary {
+    color: var(--secondary);
+  }
+
+  .text-accent {
+    color: #25d366;
+  }
+
+  .quick-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: #fff9f2;
+    border-top: 1px solid #ebdece;
+    border-bottom: 1px solid #ebdece;
+  }
+
+  .quick-btn {
+    flex: 1;
+    background: var(--light);
+    border: 1px solid #eadfce;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+  }
+
+  .quick-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .quick-btn i {
+    font-size: 14px;
+  }
+
+  .chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: #fffaf4;
+    border-top: 1px solid #ecdfd0;
+    border-radius: 0 0 18px 18px;
+    flex-shrink: 0;
+  }
+
+  .voice-btn {
+    background: var(--light);
+    border: 2px solid #e0e0e0;
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .voice-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+  }
+
+  .voice-btn.listening {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: white;
+    animation: pulse-btn 1s ease-in-out infinite;
+  }
+
+  @keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(255, 107, 107, 0); }
+  }
+
+  .input-field {
+    flex: 1;
+    border: 1px solid #d9cabb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 167, 155, 0.2);
+  }
+
+  .send-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .send-btn:hover {
+    background: var(--primary-light);
+  }
+
+  .send-btn:active {
+    transform: scale(0.95);
+  }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin-top: 16px;
+  }
+
+  .start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(26, 167, 155, 0.35);
+  }
+
+  @media (max-width: 480px) {
+    .chatbot-wrapper {
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    .chatbot-container {
+      width: 100%;
+      max-height: 90vh;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .chatbot-header {
+      border-radius: 20px 20px 0 0;
+    }
+
+    .message-content {
+      max-width: 95%;
+    }
+
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

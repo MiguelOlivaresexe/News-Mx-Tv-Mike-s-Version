@@ -1,0 +1,269 @@
+---
+// Componente: EquipoTrabajo.astro
+// Este componente muestra la sección "Conoce a nuestro equipo de trabajo"
+// Diseño: CORPORATIVO MINIMALISTA / CLEAN & PROFESSIONAL
+---
+
+<section class="team-section-corporate">
+    <div class="container-corporate">
+        <header class="corporate-header">
+            <span class="section-badge">NUESTRO EQUIPO</span>
+            <h2 class="corporate-title">Talento que impulsa <br/><span class="text-teal">la información</span></h2>
+            <div class="title-bar"></div>
+        </header>
+
+        <div class="corporate-grid">
+            <!-- Conductores -->
+            <a href="https://newsmxtv.com.mx/conductores" target="_top" class="corporate-card">
+                <div class="card-image-container">
+                    <img src="https://img1.wsimg.com/isteam/ip/e681ba2d-4d08-41f0-92f8-cdeecf02c797/3-c4fb67c.png/:/rs=w:719,h:719" alt="Karla M. Vázquez">
+                </div>
+                <div class="card-content">
+                    <span class="member-category">TALENTO</span>
+                    <h3 class="member-name">Karla M. Vázquez</h3>
+                    <p class="member-role">Conductora</p>
+                    <div class="card-footer">
+                        <span class="link-text">Ver Perfil</span>
+                        <svg class="icon-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Productores -->
+            <a href="https://newsmxtv.com.mx/productores" target="_top" class="corporate-card">
+                <div class="card-image-container">
+                    <img src="https://img1.wsimg.com/isteam/ip/e681ba2d-4d08-41f0-92f8-cdeecf02c797/5-1de584c.png/:/rs=w:719,h:719" alt="Sergio Pérez">
+                </div>
+                <div class="card-content">
+                    <span class="member-category">PRODUCCIÓN</span>
+                    <h3 class="member-name">Sergio Pérez</h3>
+                    <p class="member-role">Conductor y Productor</p>
+                    <div class="card-footer">
+                        <span class="link-text">Ver Perfil</span>
+                        <svg class="icon-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Redactores -->
+            <a href="https://newsmxtv.com.mx/redactores" target="_top" class="corporate-card">
+                <div class="card-image-container">
+                    <img src="https://img1.wsimg.com/isteam/ip/e681ba2d-4d08-41f0-92f8-cdeecf02c797/16-b3252ff.png/:/rs=w:719,h:719" alt="Itzel Zamorano">
+                </div>
+                <div class="card-content">
+                    <span class="member-category">EDITORIAL</span>
+                    <h3 class="member-name">Itzel Zamorano</h3>
+                    <p class="member-role">Redactora</p>
+                    <div class="card-footer">
+                        <span class="link-text">Ver Perfil</span>
+                        <svg class="icon-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Marketing -->
+            <a href="https://newsmxtv.com.mx/marketing" target="_top" class="corporate-card">
+                <div class="card-image-container">
+                    <img src="https://img1.wsimg.com/isteam/ip/e681ba2d-4d08-41f0-92f8-cdeecf02c797/20-6c12e88.png/:/rs=w:719,h:719" alt="Alonso Manqueros">
+                </div>
+                <div class="card-content">
+                    <span class="member-category">ESTRATEGIA</span>
+                    <h3 class="member-name">Alonso Manqueros</h3>
+                    <p class="member-role">Coordinador MKT</p>
+                    <div class="card-footer">
+                        <span class="link-text">Ver Perfil</span>
+                        <svg class="icon-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+    .team-section-corporate {
+        background-color: #ffffff;
+        padding: 6rem 2rem;
+        font-family: 'Inter', sans-serif;
+        color: #333;
+    }
+
+    .container-corporate {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .corporate-header {
+        text-align: center;
+        margin-bottom: 5rem;
+    }
+
+    .section-badge {
+        display: inline-block;
+        background-color: #f0fdfa; /* Teal muy suave */
+        color: #009999;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(0, 153, 153, 0.1);
+    }
+
+    .corporate-title {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0 0 1.5rem 0;
+        letter-spacing: -0.02em;
+        color: #111;
+    }
+
+    .text-teal {
+        color: #009999;
+    }
+
+    .title-bar {
+        width: 60px;
+        height: 4px;
+        background: #009999;
+        margin: 0 auto;
+        border-radius: 2px;
+    }
+
+    .corporate-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 2rem !important;
+        padding-bottom: 2rem !important;
+        scrollbar-width: thin;
+        scrollbar-color: #009999 #f0f0f0;
+        justify-content: flex-start; /* Alinea al inicio si hay pocas, o permite scroll si hay muchas */
+    }
+
+    .corporate-grid::-webkit-scrollbar {
+        height: 8px;
+    }
+    .corporate-grid::-webkit-scrollbar-track {
+        background: #f0f0f0;
+        border-radius: 4px;
+    }
+    .corporate-grid::-webkit-scrollbar-thumb {
+        background-color: #009999;
+        border-radius: 4px;
+    }
+
+    /* CARD DESIGN */
+    .corporate-card {
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        
+        /* FIJAR ANCHO PARA QUE SE VEAN EN FILA */
+        min-width: 280px !important;
+        max-width: 320px !important;
+        flex: 0 0 auto !important; /* No permitir que se encojan */
+    }
+
+    .corporate-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 153, 153, 0.08);
+        border-color: rgba(0, 153, 153, 0.2);
+    }
+
+    .card-image-container {
+        width: 100%;
+        aspect-ratio: 1 / 1; /* Cuadrado perfecto para ver más imagen */
+        overflow: hidden;
+        background: #f9f9f9;
+        position: relative;
+    }
+
+    .card-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Cubre todo el espacio sin deformar */
+        object-position: center 20%; /* Enfoca la parte superior media (rostros) */
+        transition: transform 0.5s ease;
+    }
+
+    .corporate-card:hover .card-image-container img {
+        transform: scale(1.05);
+    }
+
+    .card-content {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .member-category {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #999;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+    }
+
+    .member-name {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #111;
+        margin: 0 0 0.5rem 0;
+        line-height: 1.2;
+    }
+
+    .member-role {
+        font-size: 0.95rem;
+        color: #666;
+        margin: 0 0 1.5rem 0;
+        font-weight: 400;
+    }
+
+    .card-footer {
+        margin-top: auto;
+        padding-top: 1.5rem;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #009999;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .icon-arrow {
+        transition: transform 0.3s ease;
+    }
+
+    .corporate-card:hover .icon-arrow {
+        transform: translateX(5px);
+    }
+
+    .corporate-card:hover .link-text {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .corporate-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .card-image-container {
+            aspect-ratio: 4/3; /* Un poco más rectangular en móvil */
+        }
+    }
+</style>

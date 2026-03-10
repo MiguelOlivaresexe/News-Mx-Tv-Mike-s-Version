@@ -4,6 +4,7 @@ import "@/styles/styles.css";
 import Card from "@/componentes/Card.astro";
 import BannerInicio from "@/componentes/inicio/BannerInicio.astro";
 import CarruselDestacados from "@/componentes/reportajes/destacados/CarruselDestacados.astro";
+import Chatbot from "@/componentes/Chatbot.astro";
 ---
 
 <script>
@@ -42,7 +43,8 @@ import CarruselDestacados from "@/componentes/reportajes/destacados/CarruselDest
   </section>
 
   <CarruselDestacados />
-  <!-- HEADER DE SECCIÓN -->
+  
+    <!-- HEADER DE SECCIÓN -->
   <section class="section-header">
     <h2>LO MÁS DESTACADO</h2>
   </section>
@@ -172,4 +174,203 @@ import CarruselDestacados from "@/componentes/reportajes/destacados/CarruselDest
     </div>
     <div class="arrow right">›</div>
   </section>
+
+  <!-- SECCIÓN NOSOTROS (HOME) - MAXIMALIST -->
+  <section class="nosotros-maximalist-home">
+    <div class="deco-blob-svg">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#009999" d="M44.7,-76.4C58.2,-69.2,70.1,-58.5,78.2,-45.3C86.3,-32.1,90.6,-16.1,89.4,-0.7C88.2,14.7,81.5,29.3,72.4,41.9C63.3,54.5,51.8,65,38.7,72.2C25.6,79.4,12.8,83.3,-0.6,84.4C-14,85.5,-28,83.8,-40.8,77.2C-53.6,70.6,-65.2,59.1,-73.4,45.7C-81.6,32.3,-86.3,17,-87.3,1.1C-88.3,-14.8,-85.6,-31.3,-77.3,-45.1C-69,-58.9,-55,-70.1,-40.2,-76.6C-25.4,-83.1,-9.8,-84.9,3.7,-91.3C17.2,-97.7,31.2,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+      </svg>
+    </div>
+
+    <div class="marquee">
+      <span>NEWS MX TV • VERACIDAD • INMEDIATEZ • PASIÓN • </span>
+      <span>NEWS MX TV • VERACIDAD • INMEDIATEZ • PASIÓN • </span>
+    </div>
+    
+    <div class="nosotros-content-max">
+      <div class="max-title-wrapper">
+        <h2 class="max-title">¿QUIÉNES <br/><span class="outline">SOMOS?</span></h2>
+      </div>
+      <div class="max-text-wrapper">
+        <p>
+          Somos el pulso de la noticia. Un equipo de mentes inquietas 
+          dedicadas a desentrañar la realidad y entregártela sin filtros.
+        </p>
+        <a href="/nosotros" class="max-btn">DESCUBRE NUESTRA HISTORIA</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .nosotros-maximalist-home {
+      background-color: #1a1a1a;
+      color: white;
+      padding: 6rem 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .deco-blob-svg {
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 40%;
+      opacity: 0.1;
+      z-index: 0;
+      animation: float-blob 20s ease-in-out infinite;
+    }
+
+    @keyframes float-blob {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.1) translate(-20px, 30px); }
+    }
+
+    .marquee {
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+      gap: 2rem;
+      background: #009999;
+      padding: 1rem 0;
+      transform: rotate(-2deg);
+      width: 120%;
+      margin-left: -10%;
+      margin-bottom: 4rem;
+    }
+
+    .marquee span {
+      font-size: 2rem;
+      font-weight: 900;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+      color: #1a1a1a;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .nosotros-content-max {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding: 0 2rem;
+      align-items: center;
+    }
+
+    .max-title {
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 0.9;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .max-title .outline {
+      color: transparent;
+      -webkit-text-stroke: 2px #ffd700;
+    }
+
+    .max-text-wrapper p {
+      font-size: 1.5rem;
+      line-height: 1.4;
+      margin-bottom: 3rem;
+      border-left: 10px solid #ffd700;
+      padding-left: 2rem;
+    }
+
+    .max-btn {
+      display: inline-block;
+      background-color: #ffd700;
+      color: #1a1a1a;
+      padding: 1.5rem 3rem;
+      font-weight: 900;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      border: 3px solid #ffd700;
+    }
+
+    .max-btn:hover {
+      background-color: transparent;
+      color: #ffd700;
+    }
+
+    @media (max-width: 768px) {
+      .nosotros-content-max {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .max-title { font-size: 4rem; }
+    }
+  <!-- SECCIÓN ANÚNCIATE (HOME) -->
+  <section class="anunciate-cta-home">
+    <div class="cta-content">
+      <h2 class="cta-title">¿QUIERES <span class="highlight">ANUNCIARTE?</span></h2>
+      <p class="cta-text">Lleva tu marca al siguiente nivel con el medio de comunicación más influyente.</p>
+      <a href="/anunciate" class="cta-btn">VER PLANES DE PUBLICIDAD</a>
+    </div>
+  </section>
+
+  <style>
+    .anunciate-cta-home {
+      background-color: #009999;
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-content {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      color: white;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .cta-title .highlight {
+      color: #ffd700;
+      -webkit-text-stroke: 1px white;
+    }
+
+    .cta-text {
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 3rem;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: #1a1a1a;
+      color: #ffd700;
+      padding: 1.5rem 3rem;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 3px solid #1a1a1a;
+    }
+
+    .cta-btn:hover {
+      background-color: transparent;
+      color: white;
+      border-color: white;
+    }
+  </style>
+
+  <Chatbot />
 </LayoutBase>

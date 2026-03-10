@@ -1,8 +1,229 @@
 ---
-const {nombre} = Astro.params;
+import LayoutBase from "@/layouts/LayoutBase.astro";
+import "@/styles/styles.css";
+
+const { nombre } = Astro.params;
+
+const categories = [
+    { name: "POLÍTICA", slug: "politica", color: "#FF3E3E" },
+    { name: "INTERNACIONAL", slug: "internacional", color: "#00D1FF" },
+    { name: "CULTURA", slug: "cultura", color: "#FFD600" },
+    { name: "TECNOLOGÍA", slug: "tecnologia", color: "#00FF66" },
+    { name: "DEPORTES", slug: "deportes", color: "#FF00FF" },
+    { name: "ECONOMÍA", slug: "economia", color: "#8000FF" }
+];
+
+const currentCategory = categories.find(c => c.slug === nombre) || { name: nombre.toUpperCase(), color: "#009999" };
 ---
 
-<div>
-    <h1>Categoría de noticias: {nombre}</h1>
-    <p>Aquí se mostrarán las noticias relacionadas con la categoría "{nombre}".</p>
+<LayoutBase>
+    <section class="category-page-alt">
+        <div class="noise-bg"></div>
+
+        <header class="category-header-alt">
+            <div class="category-info-alt">
+                <a href="/noticias" class="back-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="arcs"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    TODAS LAS CATEGORÍAS
+                </a>
+                <h1 class="category-title-alt" style={`--cat-color: ${currentCategory.color}`}>
+                    {currentCategory.name}
+                </h1>
+            </div>
+
+            <nav class="mini-categories-alt">
+                {categories.map(cat => (
+                    <a 
+                        href={`/noticias/categoria/${cat.slug}`} 
+                        class={`mini-cat-item ${cat.slug === nombre ? 'active' : ''}`}
+                        style={`--cat-color: ${cat.color}`}
+                    >
+                        {cat.name}
+                    </a>
+                ))}
+            </nav>
+        </header>
+
+        <main class="news-grid-container">
+            <!-- Simulación de noticias -->
+            <div class="news-placeholder-grid">
+                {[1, 2, 3, 4, 5, 6].map(i => (
+                    <div class="news-card-skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-tag" style={`background: ${currentCategory.color}`}></div>
+                            <div class="skeleton-title"></div>
+                            <div class="skeleton-text"></div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </main>
+    </section>
+</LayoutBase>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+        --max-black-alt: #0a0a0a;
+        --accent-teal-alt: #009999;
+    }
+
+    .category-page-alt {
+        min-height: 100vh;
+        background-color: #fdfdfd;
+        color: var(--max-black-alt);
+        font-family: 'Space Grotesk', sans-serif;
+        position: relative;
+        padding: 4rem 5%;
+    }
+
+    .noise-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.04;
+        pointer-events: none;
+        z-index: 1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .category-header-alt {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .back-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: #888;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: var(--max-black-alt);
+    }
+
+    .category-title-alt {
+        font-size: 5rem;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -0.04em;
+        position: relative;
+        display: inline-block;
+    }
+
+    .category-title-alt::after {
+        content: '';
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        width: 100%;
+        height: 15px;
+        background-color: var(--cat-color);
+        z-index: -1;
+        opacity: 0.3;
+    }
+
+    .mini-categories-alt {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding: 1rem 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mini-cat-item {
+        text-decoration: none;
+        color: #666;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 0.5rem 1rem;
+        border: 1px solid #eee;
+        transition: all 0.3s ease;
+    }
+
+    .mini-cat-item:hover {
+        border-color: var(--max-black-alt);
+        color: var(--max-black-alt);
+    }
+
+    .mini-cat-item.active {
+        background: var(--max-black-alt);
+        color: white;
+        border-color: var(--max-black-alt);
+    }
+
+    .news-grid-container {
+        position: relative;
+        z-index: 2;
+    }
+
+    .news-placeholder-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+
+    .news-card-skeleton {
+        background: white;
+        border: 1px solid #eee;
+        transition: transform 0.3s ease;
+    }
+
+    .news-card-skeleton:hover {
+        transform: translateY(-5px);
+    }
+
+    .skeleton-img {
+        height: 200px;
+        background: #f5f5f5;
+    }
+
+    .skeleton-content {
+        padding: 1.5rem;
+    }
+
+    .skeleton-tag {
+        width: 80px;
+        height: 4px;
+        margin-bottom: 1rem;
+    }
+
+    .skeleton-title {
+        height: 1.5rem;
+        background: #f0f0f0;
+        width: 90%;
+        margin-bottom: 1rem;
+    }
+
+    .skeleton-text {
+        height: 4rem;
+        background: #fafafa;
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .category-title-alt {
+            font-size: 3rem;
+        }
+        
+        .news-placeholder-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 

@@ -1,0 +1,160 @@
+---
+---
+<section class="ad-forsetti">
+    <div class="ad-container">
+        <div class="ad-content">
+            <div class="ad-header">
+                <div class="ad-badge">PATROCINADO</div>
+                <div class="ad-logo-svg">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="none" stroke="#ffd700" stroke-width="2"/>
+                        <path d="M30 40 L50 30 L70 40 L70 60 L50 70 L30 60 Z" fill="#ffd700"/>
+                        <rect x="48" y="20" width="4" height="60" fill="#ffd700" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <h2 class="ad-title">CONSORCIO JURÍDICO <br/><span class="highlight">FORSETTI</span></h2>
+            <div class="services-grid">
+                <div class="service-item">Derecho Corporativo</div>
+                <div class="service-item">Derecho Civil</div>
+                <div class="service-item">Derecho Penal</div>
+                <div class="service-item">Amparos</div>
+            </div>
+            <p class="ad-description">
+                Excelencia legal y defensa estratégica con resultados garantizados. Tu seguridad jurídica es nuestra prioridad.
+            </p>
+            
+            <div class="ad-footer">
+                <a href="#" class="ad-btn">MÁS INFORMACIÓN</a>
+            </div>
+        </div>
+        
+        <div class="ad-image-container">
+            <img src="/img/cloud-with-justice-hammer-svgrepo-com.svg" alt="Justicia y Nube" class="ad-image"/>
+        </div>
+    </div>
+</section>
+
+<style>
+    .ad-forsetti {
+        background-color: #1a1a1a;
+        padding: 4rem 2rem;
+        margin: 4rem 0;
+        position: relative;
+        overflow: hidden;
+        border-top: 5px solid #ffd700;
+        border-bottom: 5px solid #ffd700;
+    }
+
+    .ad-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .ad-logo-svg {
+        width: 40px; /* Reducido de 80px */
+        height: 40px; /* Reducido de 80px */
+        opacity: 0.8;
+    }
+
+    .ad-title {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        line-height: 1;
+        color: white;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+    }
+
+    .ad-title .highlight {
+        color: #ffd700;
+        -webkit-text-stroke: 0;
+        display: block;
+        font-size: 1.2em;
+        margin-top: 0.2rem;
+    }
+
+    .services-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .service-item {
+        background: rgba(255, 215, 0, 0.1);
+        color: #ffd700;
+        border: 1px solid #ffd700;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .ad-description {
+        font-size: 1.1rem;
+        color: #ccc;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        max-width: 550px;
+        border-left: 3px solid #ffd700;
+        padding-left: 1.5rem;
+    }
+
+    .ad-image-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        padding: 2rem;
+    }
+
+    .ad-image {
+        max-width: 250px; /* Tamaño controlado */
+        height: auto;
+        object-fit: contain;
+        border: none; /* Quitamos borde sólido */
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.3)); /* Resplandor dorado */
+        transition: transform 0.5s ease;
+    }
+
+    .ad-image-container:hover .ad-image {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    .ad-btn {
+        background: #ffd700;
+        color: #1a1a1a;
+        padding: 1rem 2rem;
+        font-weight: 900;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .ad-btn:hover {
+        background: #fff;
+        color: #1a1a1a;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 900px) {
+        .ad-container { grid-template-columns: 1fr; gap: 2rem; }
+        .ad-image-container { 
+            height: 250px; /* Adjust height for smaller screens */
+        }
+        .ad-footer { flex-direction: column; align-items: flex-start; }
+    }
+</style>
